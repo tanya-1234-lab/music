@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+    <!-- This tag is essential for mobile responsiveness -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+      /* --- Google Form Inspired Styles --- */
+      html, body {
+        margin: 0;
+        padding: 0;
+        background-color: #F0EBF8; /* Light purple background */
+      }
+      body {
+        font-family: 'Roboto', sans-serif;
+        display: flex;
+        justify-content: center;
+        padding: 16px 8px; /* Adjusted padding for mobile */
+        min-height: 100vh;
+        box-sizing: border-box;
+      }
+      .form-container {
+        width: 100%;
+        max-width: 680px;
+      }
+      .page, .success-message {
+        background-color: #FFFFFF;
+        border: 1px solid #DADCE0;
+        border-radius: 8px;
+        margin-bottom: 12px;
+        padding: 24px;
+        box-sizing: border-box;
+      }
+      .form-header {
+        background-color: #673AB7; /* Google's purple */
+        color: white;
+        padding: 24px;
+        border-radius: 8px 8px 0 0;
+        border-top: 10px solid #311B92; /* Darker purple top border */
+      }
+      .form-header h2 {
+        margin: 0;
+        font-weight: 500;
+        font-size: 24px;
+      }
+      .page h3 {
+        font-size: 18px;
+        font-weight: 500;
+        margin-top: 0;
+        margin-bottom: 20px;
+        color: #202124;
+      }
+      .form-group {
+        margin-bottom: 12px; /* Reduced margin */
+        padding: 12px;
+        border-radius: 4px;
+        border: 1px solid transparent; /* Border for validation highlight */
+        transition: border-color 0.3s;
+      }
+      .form-group.error {
+        border-color: #D93025; /* Google's error red */
+        background-color: #FCE8E6;
+      }
+      .error-message {
+        color: #D93025;
+        font-size: 12px;
+        margin-top: 4px;
+        display: none; /* Hidden by default */
+      }
+      .form-group.error .error-message {
+        display: block; /* Shown on error */
+      }
+      label {
+        font-size: 14px;
+        font-weight: 500;
+        color: #202124;
+        display: block;
+        margin-bottom: 8px;
+      }
+      input[type="text"], input[type="email"], select {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #DADCE0;
+        border-radius: 4px;
+        font-size: 16px; /* Larger font for mobile readability */
+        box-sizing: border-box;
+        transition: border-color 0.2s;
+      }
+      input[type="text"]:focus, input[type="email"]:focus, select:focus {
+        border-color: #673AB7;
+        outline: none;
+      }
+      select:disabled {
+        background-color: #F5F5F5;
+        color: #757575;
+      }
+      .radio-group label {
+        display: flex;
+        align-items: center;
+        margin-bottom: 10px;
+        font-weight: 400;
+        font-size: 16px; /* Larger font for mobile readability */
+      }
+      input[type="radio"] {
+        margin-right: 10px;
+        width: 20px;
+        height: 20px;
+      }
+      .comment-input {
+        margin-top: 8px;
+        width: 100%; /* Full width on mobile */
+      }
+      .button-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 24px;
+      }
+      button {
+        background-color: #673AB7;
+        color: white;
+        border: none;
+        padding: 12px 24px; /* Larger buttons for mobile */
+        border-radius: 4px;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background-color 0.2s;
+      }
+      button:hover {
+        background-color: #5E35B1;
+      }
+      button.secondary {
+        background-color: transparent;
+        color: #673AB7;
+      }
+      button:disabled {
+        background-color: #E0E0E0;
+        cursor: not-allowed;
+      }
+      .page { display: none; }
+      .page.active { display: block; }
+      .success-message { display: none; text-align: center; }
+      .loader {
+        border: 4px solid #f3f3f3;
+        border-radius: 50%;
+        border-top: 4px solid #673AB7;
+        width: 40px;
+        height: 40px;
+        animation: spin 1s linear infinite;
+        margin: 20px auto;
+      }
+      @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="form-container">
+      <div class="form-header">
+        <h2>5S Audit Form</h2>
+      </div>
+
+      <form id="auditForm">
+        <input type="hidden" id="submissionId" name="submissionId" value="">
+
+        <!-- Page 1: User Details -->
+        <div class="page active" id="page1">
+          <h3>Auditor and Area Details</h3>
+          <div class="form-group">
+            <label for="email">User Email</label>
+            <input type="email" id="email" name="email" required value="<?= Session.getActiveUser().getEmail() ?>">
+          </div>
+          <div class="form-group">
+            <label for="year">Year</label>
+            <select id="year" name="year" required></select>
+          </div>
+          <div class="form-group">
+            <label for="month">Month</label>
+            <select id="month" name="month" required></select>
+          </div>
+          <div class="form-group">
+            <label for="unit">Unit</label>
+            <select id="unit" name="unit" onchange="updateDepartments()" required>
+              <option value="">Select Unit...</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="department">Department</label>
+            <select id="department" name="department" required>
+              <option value="">Select Department...</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="area">Area</label>
+            <input type="text" id="area" name="area" required>
+          </div>
+           <div class="form-group">
+            <label for="auditor1_email">Auditor 1 Email</label>
+            <input type="email" id="auditor1_email" name="auditor1_email" required>
+          </div>
+           <div class="form-group">
+            <label for="auditor2_email">Auditor 2 Email (Optional)</label>
+            <input type="email" id="auditor2_email" name="auditor2_email">
+          </div>
+          <div class="button-container">
+            <span></span>
+            <button type="button" class="primary" onclick="nextPage()">Next</button>
+          </div>
+        </div>
+
+        <!-- Pages for Questions -->
+        <? const questions = getQuestions(); ?>
+        <? const categories = [...new Set(questions.map(q => q.category))]; ?>
+        <? let questionIndex = 0; ?>
+        <? categories.forEach((category, catIndex) => { ?>
+          <div class="page" id="page<?= catIndex + 2 ?>">
+            <h3><?= category ?></h3>
+            <? questions.forEach((q, i) => { ?>
+              <? if (q.category === category) { ?>
+                <div class="form-group">
+                  <label><?= q.question ?></label>
+                  <div class="radio-group">
+                    <label><input type="radio" name="question_<?= questionIndex ?>" value="Yes" required> Yes</label>
+                    <label><input type="radio" name="question_<?= questionIndex ?>" value="No"> No</label>
+                    <label><input type="radio" name="question_<?= questionIndex ?>" value="N/A"> N/A</label>
+                  </div>
+                  <input type="text" class="comment-input" name="comment_<?= questionIndex ?>" placeholder="Comment (optional)">
+                  <div class="error-message">This field is required.</div>
+                </div>
+                <? questionIndex++; ?>
+              <? } ?>
+            <? }); ?>
+            <div class="button-container">
+              <button type="button" class="secondary" onclick="prevPage()">Back</button>
+              <? if (catIndex === categories.length - 1) { ?>
+                <button type="submit" id="submitButton" class="primary">Submit</button>
+              <? } else { ?>
+                <button type="button" class="primary" onclick="nextPage()">Next</button>
+              <? } ?>
+            </div>
+          </div>
+        <? }); ?>
+        
+        <div id="loader" class="loader" style="display: none; margin: 20px auto;"></div>
+      </form>
+      
+      <div class="success-message" id="successMessage">
+        <h3>Thank You!</h3>
+        <p>Your audit has been submitted successfully.</p>
+        <p>A confirmation email with an edit link has been sent to you.</p>
+      </div>
+    </div>
+
+    <script>
+      let currentPage = 1;
+      const totalPages = document.querySelectorAll('.page').length;
+      let unitDeptMap = {};
+
+      // ** CRITICAL FIX: Embed edit data directly into a global variable **
+      const EDIT_DATA =  JSON.stringify(typeof editData !== 'undefined' ? editData : null) 
+
+      document.addEventListener("DOMContentLoaded", function() {
+        populateYearAndMonth();
+        google.script.run.withSuccessHandler(populateUnitDropdown).getUnitDepartmentMap();
+      });
+
+      function populateYearAndMonth() {
+        const yearSelect = document.getElementById('year');
+        const monthSelect = document.getElementById('month');
+        const today = new Date();
+        const currentYear = today.getFullYear();
+        const currentMonth = today.getMonth();
+        
+        for (let y = currentYear + 1; y >= currentYear - 2; y--) {
+          const option = document.createElement('option');
+          option.value = y;
+          option.text = y;
+          yearSelect.add(option);
+        }
+        yearSelect.value = currentYear;
+
+        const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+        const prevMonth = (currentMonth === 0) ? 11 : currentMonth - 1;
+        
+        monthSelect.innerHTML = `
+          <option value="${monthNames[currentMonth]}">${monthNames[currentMonth]}</option>
+          <option value="${monthNames[prevMonth]}">${monthNames[prevMonth]}</option>
+        `;
+      }
+      
+      function populateUnitDropdown(map) {
+        unitDeptMap = map;
+        const unitSelect = document.getElementById('unit');
+        const units = Object.keys(map).sort();
+        units.forEach(unit => {
+          const option = document.createElement('option');
+          option.value = unit;
+          option.text = unit;
+          unitSelect.add(option);
+        });
+
+        // ** CRITICAL FIX: Call prefill function AFTER units are populated **
+        if (EDIT_DATA && EDIT_DATA.submissionId) {
+          prefillForm(EDIT_DATA);
+        }
+      }
+
+      function handleFailure(error) {
+        alert('Submission Failed: ' + error.message);
+        const submitBtn = document.getElementById('submitButton');
+        if (submitBtn) submitBtn.disabled = false;
+        document.getElementById('loader').style.display = 'none';
+      }
+
+      function showPage(pageNumber) {
+        document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+        const newPage = document.getElementById('page' + pageNumber);
+        if (newPage) {
+          newPage.classList.add('active');
+          currentPage = pageNumber;
+        }
+      }
+
+      function validateCurrentPage() {
+        let isPageValid = true;
+        const currentPageElement = document.getElementById('page' + currentPage);
+        const questionGroups = currentPageElement.querySelectorAll('.form-group');
+
+        questionGroups.forEach(group => {
+          const requiredInput = group.querySelector('[required]');
+          if (requiredInput) {
+            let isAnswered = true;
+            if (requiredInput.type === 'radio') {
+              isAnswered = group.querySelector('input[type="radio"]:checked');
+            } else {
+              isAnswered = requiredInput.value.trim() !== '';
+            }
+
+            if (!isAnswered) {
+              group.classList.add('error');
+              isPageValid = false;
+            } else {
+              group.classList.remove('error');
+            }
+          }
+        });
+        
+        if (!isPageValid) {
+          alert('Please answer all required questions on this page before proceeding.');
+        }
+        return isPageValid;
+      }
+
+      function nextPage() {
+        if (validateCurrentPage() && currentPage < totalPages) {
+          showPage(currentPage + 1);
+        }
+      }
+
+      function prevPage() {
+        if (currentPage > 1) {
+          showPage(currentPage - 1);
+        }
+      }
+
+      function updateDepartments() {
+        const unit = document.getElementById('unit').value;
+        const departmentSelect = document.getElementById('department');
+        departmentSelect.innerHTML = '<option value="">Select Department...</option>';
+
+        if (unit && unitDeptMap[unit]) {
+          unitDeptMap[unit].forEach(dept => {
+            const option = document.createElement('option');
+            option.value = dept;
+            option.text = dept;
+            departmentSelect.add(option);
+          });
+        }
+      }
+
+      document.getElementById('auditForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        if (!validateCurrentPage()) {
+          return;
+        }
+
+        const submitBtn = document.getElementById('submitButton');
+        if (submitBtn) submitBtn.disabled = true;
+        document.getElementById('loader').style.display = 'block';
+        
+        const formData = new FormData(this);
+        const dataObject = {};
+        for (const [key, value] of formData.entries()) {
+          dataObject[key] = value;
+        }
+
+        google.script.run
+          .withFailureHandler(handleFailure)
+          .withSuccessHandler(function(submissionId) {
+              document.getElementById('auditForm').style.display = 'none';
+              if (dataObject.submissionId) {
+                document.getElementById('successMessage').querySelector('h3').textContent = 'Update Successful!';
+              }
+              document.getElementById('successMessage').style.display = 'block';
+              setTimeout(() => {
+                if (window.top !== window.self) {
+                  google.script.host.close();
+                } else {
+                  window.close();
+                }
+              }, 5000);
+          })
+          .processForm(dataObject);
+      });
+
+      function prefillForm(editData) {
+        if (!editData || !editData.submissionId) return;
+
+        document.getElementById('submissionId').value = editData.submissionId;
+        document.getElementById('year').value = editData.year;
+        document.getElementById('month').value = editData.month;
+        document.getElementById('unit').value = editData.unit;
+        updateDepartments();
+        setTimeout(() => {
+          document.getElementById('department').value = editData.department;
+        }, 100);
+        document.getElementById('area').value = editData.area;
+        document.getElementById('auditor1_email').value = editData.auditor1_email;
+        document.getElementById('auditor2_email').value = editData.auditor2_email;
+        document.querySelector('.form-header h2').textContent = 'Edit 5S Audit Response';
+
+        // Lock fields
+        document.getElementById('year').disabled = true;
+        document.getElementById('month').disabled = true;
+        document.getElementById('unit').disabled = true;
+        document.getElementById('department').disabled = true;
+
+        if (editData.answers) {
+          const answers = editData.answers;
+          Object.keys(answers).forEach(key => {
+            if (key.startsWith('question_')) {
+              const answerValue = answers[key];
+              const radios = document.querySelectorAll('input[name="' + key + '"]');
+              radios.forEach(radio => {
+                if (radio.value === answerValue) {
+                  radio.checked = true;
+                }
+              });
+            } else if (key.startsWith('comment_')) {
+              const commentInput = document.querySelector('input[name="' + key + '"]');
+              if (commentInput) {
+                commentInput.value = answers[key];
+              }
+            }
+          });
+        }
+      }
+    </script>
+  </body>
+</html>
