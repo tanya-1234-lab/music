@@ -1,0 +1,102 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f9;
+    color: #333;
+    margin: 0;
+    padding: 20px;
+}
+.container {
+    max-width: 900px;
+    margin: auto;
+    background: #fff;
+    padding: 20px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    position: relative;
+}
+header {
+    text-align: center;
+    border-bottom: 2px solid #0056b3;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+header h1 { margin: 0; color: #0056b3; }
+label { display: block; margin-top: 15px; font-weight: bold; }
+input[type="text"], input[type="email"], select, textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+button {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 20px;
+}
+#incidentForm button { background-color: #0056b3; }
+#incidentForm button:hover { background-color: #004494; }
+
+/* Admin Button */
+.admin-button {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    padding: 8px 12px !important;
+    width: auto !important;
+    margin-top: 0 !important;
+    background-color: #c0392b !important;
+    font-size: 14px !important;
+}
+.admin-button:hover { background-color: #a93226 !important; }
+
+/* Dashboard Visibility Control */
+.dashboard-container { display: none; }
+body.manager-view .dashboard-container { display: block; }
+
+/* NEW: Filter Controls Styling */
+.filter-controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+.filter-btn {
+    padding: 8px 15px !important;
+    width: auto !important;
+    margin-top: 0 !important;
+    font-size: 14px !important;
+    background-color: #7f8c8d !important;
+    border-radius: 20px !important;
+}
+.filter-btn:hover {
+    background-color: #95a5a6 !important;
+}
+.filter-btn.active {
+    background-color: #2980b9 !important; /* Blue for active filter */
+}
+
+/* Incident Card Styling */
+.incident-card { background-color: #e9efff; padding: 15px; margin-top: 15px; border-radius: 5px; display: flex; justify-content: space-between; align-items: center; }
+.incident-card.status-open { border-left: 5px solid #e67e22; }
+.incident-card.status-closed { border-left: 5px solid #2ecc71; }
+.incident-card h3 { margin: 0; color: #333; }
+.incident-card .status { font-weight: bold; padding: 5px 10px; border-radius: 15px; color: white; }
+.incident-card .status-open { background-color: #e67e22; }
+.incident-card .status-closed { background-color: #2ecc71; }
+.incident-card .details-btn { padding: 8px 12px; background-color: #3498db; color: white; border-radius: 4px; cursor: pointer; border: none; }
+
+/* Modal Styling */
+.modal { display: none; position: fixed; z-index: 1; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.5); }
+.modal-content { background-color: #fefefe; margin: 10% auto; padding: 20px; border: 1px solid #888; width: 80%; max-width: 500px; border-radius: 8px; position: relative; }
+.close-button { color: #aaa; float: right; font-size: 28px; font-weight: bold; cursor: pointer; }
+.response-section { margin-top: 20px; border-top: 1px solid #eee; padding-top: 15px; }
+#sendResponseBtn { background-color: #2ecc71; }
+#sendResponseBtn:hover { background-color: #27ae60; }

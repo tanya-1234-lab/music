@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safety Incident Portal - Final</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Safety Incident Reporting Portal</h1>
+            <button id="adminLoginBtn" class="admin-button">Manager Login</button>
+        </header>
+
+        <main>
+            <div class="form-container">
+                <h2>Log a New Incident</h2>
+                <form id="incidentForm">
+                    <label for="reporterEmail">Your Email:</label>
+                    <input type="email" id="reporterEmail" placeholder="Enter your email address" required>
+                    <label for="location">Location:</label>
+                    <input type="text" id="location" placeholder="e.g., Plate Mill, Area 5" required>
+                    <label for="incidentType">Incident Type:</label>
+                    <select id="incidentType" required>
+                        <option value="Unsafe Condition">Unsafe Condition</option>
+                        <option value="Near Miss">Near Miss</option>
+                        <option value="Minor Injury">Minor Injury</option>
+                    </select>
+                    <label for="description">Description:</label>
+                    <textarea id="description" rows="4" placeholder="Describe the incident..." required></textarea>
+                    <button type="submit">Submit Report</button>
+                </form>
+            </div>
+
+            <div id="dashboard" class="dashboard-container">
+                <h2>Incident Dashboard</h2>
+                <div id="filter-controls" class="filter-controls">
+                    <button class="filter-btn" data-filter="Unsafe Condition">Unsafe Condition</button>
+                    <button class="filter-btn" data-filter="Near Miss">Near Miss</button>
+                    <button class="filter-btn" data-filter="Minor Injury">Minor Injury</button>
+                </div>
+                <div id="incidentList">
+                    <p>Please select a category above to view incidents.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="detailsModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2>Incident Details</h2>
+            <div id="modalBody"></div>
+            <div class="response-section">
+                <label for="managerResponse">Manager's Response:</label>
+                <textarea id="managerResponse" rows="3" placeholder="Type your response here..."></textarea>
+                <button id="sendResponseBtn">Send Response & Close Issue</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.6.7/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.7/firebase-firestore-compat.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
